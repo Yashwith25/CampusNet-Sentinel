@@ -1,0 +1,27 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run CampusNet negative test",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"app.cli",
+				"validate-test",
+				".\\tests\\student-restricted-ipv4.yaml",
+				"--policy",
+				".\\policies\\student-network.yaml",
+				"--env",
+				".\\environments\\campusnet-isolated-lab.yaml"
+			],
+			"options": {
+				"env": {
+					"PYTHONPATH": "backend"
+				}
+			},
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

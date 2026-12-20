@@ -1,0 +1,40 @@
+schema_version: "1.1"
+kind: PolicyTestCase
+
+metadata:
+  test_id: student-restricted-service-ipv4
+  version: 1
+  description: A student must not reach the restricted class over IPv4 HTTPS
+
+policy_reference:
+  policy_id: student-network-standard
+  expected_version: 1
+
+scope:
+  environment_id: campusnet-isolated-lab
+  role: student
+  access_path: campus_wifi
+  address_family: ipv4
+  protocol: https
+  destination_class: restricted_social_media
+
+subject: lab-student-01
+target_id: lab-restricted-01
+control_target_id: lab-academic-01
+
+safety:
+  max_duration_seconds: 60
+  max_requests: 10
+
+expected:
+  decision: deny
+
+verification:
+  required_sources: [client_agent, gateway_firewall_log]
+  optional_sources: [zeek_conn]
+  evidence_window_seconds: 10
+  max_clock_skew_ms: 500
+
+repetition:
+  runs: 10
+  pass_criterion: all_runs_match

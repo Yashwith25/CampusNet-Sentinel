@@ -1,0 +1,17 @@
+schema_version: "1.1"
+kind: Environment
+environment_id: campusnet-isolated-lab
+
+lab_subnets:
+  - 10.77.0.0/16
+  - fd00:77::/48
+
+targets:
+  - { target_id: lab-restricted-01, address: 10.77.20.10, destination_class: restricted_social_media }
+  - { target_id: lab-academic-01,   address: 10.77.20.11, destination_class: academic_services }
+  - { target_id: lab-restricted-v6, address: "fd00:77::10", destination_class: restricted_social_media }
+
+accounts:
+  - { subject_id: lab-student-01, role: student }
+  - { subject_id: lab-faculty-01, role: faculty }
+  - { subject_id: lab-admin-01,   role: it_admin }

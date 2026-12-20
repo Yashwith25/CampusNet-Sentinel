@@ -1,0 +1,15 @@
+[project]
+name = "campusnet-sentinel"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2", "pydantic-settings", "pyyaml", "sqlalchemy>=2", "typer",
+  "psycopg[binary]",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "backend/tests"]
+testpaths = ["backend/tests"]

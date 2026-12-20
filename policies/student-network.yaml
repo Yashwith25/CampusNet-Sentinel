@@ -1,0 +1,62 @@
+schema_version: "1.1"
+kind: NetworkPolicy
+
+metadata:
+  policy_id: student-network-standard
+  version: 1
+  enabled: true
+  description: Standard student network access policy
+  owner_role: it_admin
+
+scope:
+  roles: [student]
+  access_paths: [wired_lan, campus_wifi, managed_access_point]
+  address_families: [ipv4, ipv6]
+
+network_rules:
+  default_action: allow
+  unknown_service_action: allow_and_flag
+  restrictions:
+    - rule_id: restricted-social-services
+      destination_class: restricted_social_media
+      action: deny
+      priority: 10
+    - rule_id: approved-academic-services
+      destination_class: academic_services
+      action: allow
+      priority: 20
+
+usage_quota:
+  enabled: true
+  period: monthly
+  timezone: Asia/Kolkata
+  limit: { value: 30, unit: GiB }
+  count_upload: true
+  count_download: true
+  excluded_destination_classes: [academic_lms]
+  warning_thresholds:
+    - { percent: 80,  action: notify_student }
+    - { percent: 95,  action: notify_student_and_staff }
+    - { percent: 100, action: apply_quota_enforcement }
+
+enforcement:
+  quota_exceeded:
+    action: throttle
+    speed_limit_mbps: 1
+    require_gateway_confirmation: true
+  uncertain_ai_detection: notify_only
+  allow_administrator_override: true
+  require_reason_for_override: true
+
+automation_safety:
+  protected_roles: [it_admin]
+  ai_anomaly_score_alone_may_block: false
+  require_audit_record: true
+  circuit_breaker_enabled: true
+  max_automatic_actions_per_minute: 20
+
+privacy:
+  collect_packet_payloads: false
+  pseudonymize_analytics: true
+  audit_administrator_access: true
+  retention_days: 30
