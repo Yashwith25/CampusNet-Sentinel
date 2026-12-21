@@ -8,6 +8,7 @@ from app.core.db import init_db, make_engine, make_session_factory
 from app.models.user import User
 from app.schemas.loader import (ConfigError, cross_validate, load_environment,
                                 load_policy, load_test_case)
+from app.services.module1 import Module1Error, Module1Service
 
 app = typer.Typer(help="CampusNet Sentinel admin CLI", no_args_is_help=True)
 
@@ -17,6 +18,27 @@ def db_init() -> None:
     """Create all database tables."""
     init_db(make_engine(get_settings().database_url))
     typer.echo("database initialised")
+
+
+@app.command("create-admin")
+def create_admin(
+    institutional_id: str = typer.Option(...),
+    full_name: str = typer.Option(...),
+    email: str = typer.Option(...),
+    password: str = typer.Option(..., prompt=True, hide_input=True),
+    department: str = typer.Option("IT"),
+) -> None:
+    """Create an initial IT administrator account."""
+    Session = make_session_factory(make_engine(get_settings().database_url))
+    try:
+        with Session() as db:
+            Module1Service(db).create_admin(
+                institutional_id, full_name, email, password, department)
+            db.commit()
+    except Module1Error as exc:
+        typer.echo(f"ERROR: {exc.detail}")
+        raise typer.Exit(1)
+    typer.echo("administrator created")
 
 
 @app.command("validate-policy")

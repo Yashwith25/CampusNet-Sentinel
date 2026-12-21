@@ -2,7 +2,7 @@
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -14,6 +14,10 @@ GENESIS = "0" * 64
 
 
 def _digest(prev: str, ts: datetime, actor: str, action: str, detail: str) -> str:
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=timezone.utc)
+    else:
+        ts = ts.astimezone(timezone.utc)
     payload = json.dumps(
         {"prev": prev, "ts": ts.isoformat(), "actor": actor, "action": action, "detail": detail},
         sort_keys=True, separators=(",", ":"))

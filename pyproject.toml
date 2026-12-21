@@ -4,12 +4,20 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
   "pydantic>=2", "pydantic-settings", "pyyaml", "sqlalchemy>=2", "typer",
-  "psycopg[binary]",
+  "psycopg[binary]", "fastapi>=0.115", "uvicorn[standard]", "alembic",
+  "tzdata",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis"]
+dev = ["pytest", "hypothesis", "httpx"]
 
 [tool.pytest.ini_options]
 pythonpath = ["backend", "backend/tests"]
 testpaths = ["backend/tests"]
+
+[tool.setuptools]
+package-dir = {"" = "backend"}
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app*"]

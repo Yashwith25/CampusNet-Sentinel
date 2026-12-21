@@ -30,6 +30,10 @@ class Settings(BaseSettings):
 
     breaker_failure_threshold: int = 3
 
+    auth_secret: SecretStr | None = None
+    auth_ttl_seconds: int = 3600
+    cors_origins: str = "http://localhost:5173"
+
     @field_validator("lab_subnets")
     @classmethod
     def _valid_subnets(cls, v: str) -> str:
@@ -47,6 +51,10 @@ class Settings(BaseSettings):
     @property
     def staff_list(self) -> list[str]:
         return [e.strip() for e in self.staff_recipients.split(",") if e.strip()]
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [e.strip() for e in self.cors_origins.split(",") if e.strip()]
 
 
 def get_settings() -> Settings:

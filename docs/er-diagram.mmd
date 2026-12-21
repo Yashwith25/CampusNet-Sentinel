@@ -1,0 +1,117 @@
+erDiagram
+    USERS ||--o{ DEVICES : owns
+    USERS ||--o{ SESSIONS : starts
+    DEVICES o|--o{ SESSIONS : associates
+    SESSIONS ||--o{ IP_ASSIGNMENTS : receives
+    SESSIONS ||--o{ USAGE_COUNTERS : records
+    USERS ||--o{ QUOTA_EVENTS : fires
+    USERS ||--o{ ENFORCEMENT_ACTIONS : receives
+    USERS o|--o{ FLOW_EVENTS : observes
+    SESSIONS o|--o{ FLOW_EVENTS : records
+    USERS o|--o{ REGISTRATION_REQUESTS : becomes
+    USERS o|--o{ NOTIFICATIONS : receives
+
+    USERS {
+      int id PK
+      string institutional_id UK
+      string full_name
+      string email UK
+      string password_hash
+      string role
+      string department
+      string account_status
+    }
+    REGISTRATION_REQUESTS {
+      int id PK
+      string institutional_id UK
+      string email UK
+      string requested_role
+      string password_hash
+      string registration_status
+      int user_id FK
+    }
+    REGISTRATION_SETTINGS {
+      int id PK
+      string setting_key UK
+      string setting_value
+    }
+    ROSTER_ENTRIES {
+      int id PK
+      string institutional_id UK
+      string email UK
+      string institutional_role
+    }
+    DEVICES {
+      int id PK
+      int user_id FK
+      string device_identifier UK
+      string registration_status
+    }
+    SESSIONS {
+      int id PK
+      string session_id UK
+      int user_id FK
+      int device_id FK
+      string ip
+      string status
+    }
+    IP_ASSIGNMENTS {
+      int id PK
+      int session_id FK
+      string ip_address
+      string address_family
+      string assignment_status
+    }
+    USAGE_COUNTERS {
+      int id PK
+      int session_id FK
+      bigint raw_in
+      bigint raw_out
+      bigint total_bytes
+    }
+    QUOTA_EVENTS {
+      int id PK
+      int user_id FK
+      string quota_period
+      int threshold_percentage
+      bigint usage_bytes
+    }
+    ENFORCEMENT_ACTIONS {
+      int id PK
+      int user_id FK
+      string session_id
+      string action_type
+      string enforcement_status
+    }
+    FLOW_EVENTS {
+      int id PK
+      int user_id FK
+      int session_id FK
+      string source_ip
+      string destination_ip
+    }
+    DOMAIN_CATEGORIES {
+      int id PK
+      string domain_name UK
+      string category_name
+    }
+    EVENTS {
+      int id PK
+      int user_id
+      string event_type
+      string severity
+    }
+    NOTIFICATIONS {
+      int id PK
+      int user_id FK
+      string recipient
+      string delivery_status
+    }
+    AUDIT_LOGS {
+      int id PK
+      string actor
+      string action
+      string detail
+      string prev_hash
+      string hash
+    }

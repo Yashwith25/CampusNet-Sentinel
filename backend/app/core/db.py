@@ -23,6 +23,10 @@ def make_engine(url: str):
         @event.listens_for(engine, "begin")
         def _begin(conn):
             conn.exec_driver_sql("BEGIN")
+
+        @event.listens_for(engine, "connect")
+        def _foreign_keys(dbapi_conn, _):
+            dbapi_conn.execute("PRAGMA foreign_keys=ON")
     return engine
 
 

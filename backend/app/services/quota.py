@@ -56,9 +56,11 @@ class QuotaService:
                 continue
             try:
                 with self.db.begin_nested():
-                    self.db.add(QuotaEvent(user_id=user_id, period_key=key,
-                                           threshold_percent=t.percent, usage_bytes=used,
-                                           fired_at=now))
+                    self.db.add(QuotaEvent(
+                        user_id=user_id, period_key=key,
+                        threshold_percent=t.percent, usage_bytes=used,
+                        quota_limit_bytes=limit, event_type="threshold",
+                        fired_at=now))
             except IntegrityError:      # a concurrent worker fired it first
                 continue
             if self.audit:

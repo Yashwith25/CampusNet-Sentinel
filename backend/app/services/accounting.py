@@ -114,9 +114,12 @@ class AccountingService:
                 return UpdateResult("duplicate", 0, 0)
             outcome = "normal"
 
-        self.db.add(UsageCounter(session_id=sess.id, recorded_at=at, raw_in=cur_in,
-                                 raw_out=cur_out, delta_in=d_in, delta_out=d_out,
-                                 outcome=outcome))
+        self.db.add(UsageCounter(
+            session_id=sess.id, recorded_at=at, raw_in=cur_in, raw_out=cur_out,
+            delta_in=d_in, delta_out=d_out, outcome=outcome,
+            input_octets=in_octets, output_octets=out_octets,
+            input_gigawords=in_giga, output_gigawords=out_giga,
+            total_bytes=cur_in + cur_out))
         self.db.flush()
         return UpdateResult(outcome, d_in, d_out)
 
